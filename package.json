@@ -1,0 +1,247 @@
+{
+  "name": "web-deployer",
+  "displayName": "Web Deployer",
+  "description": "Deploy your web projects to FTP, SFTP, HTTP, HTTPS, or Git-based hosting services",
+  "version": "2.0.0",
+  "publisher": "MaksHoffman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CyberCastles/Web-deployer-for-VSCode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "webDeployer.deploy",
+        "title": "Deploy Project",
+        "category": "Web Deployer",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "webDeployer.addDeployment",
+        "title": "Add Deployment Configuration",
+        "category": "Web Deployer",
+        "icon": "$(add)"
+      },
+      {
+        "command": "webDeployer.editDeployment",
+        "title": "Edit Deployment",
+        "category": "Web Deployer",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "webDeployer.deleteDeployment",
+        "title": "Delete Deployment",
+        "category": "Web Deployer",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "webDeployer.deploySelected",
+        "title": "Deploy with Selected Configuration",
+        "category": "Web Deployer",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "webDeployer.refreshDeployments",
+        "title": "Refresh Deployments",
+        "category": "Web Deployer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "webDeployer.startLocalServer",
+        "title": "Start Local HTTPS Server",
+        "category": "Web Deployer",
+        "icon": "$(server)"
+      },
+      {
+        "command": "webDeployer.stopLocalServer",
+        "title": "Stop Local Server",
+        "category": "Web Deployer",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "webDeployer.openInBrowser",
+        "title": "Open Server in Browser",
+        "category": "Web Deployer",
+        "icon": "$(browser)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "webDeployer",
+          "title": "Web Deployer",
+          "icon": "$(cloud-upload)"
+        }
+      ]
+    },
+    "views": {
+      "webDeployer": [
+        {
+          "id": "webDeployerView",
+          "name": "Deployments",
+          "icon": "$(cloud-upload)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "webDeployer.startLocalServer",
+          "when": "view == webDeployerView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "webDeployer.stopLocalServer",
+          "when": "view == webDeployerView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "webDeployer.openInBrowser",
+          "when": "view == webDeployerView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "webDeployer.addDeployment",
+          "when": "view == webDeployerView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "webDeployer.refreshDeployments",
+          "when": "view == webDeployerView",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "webDeployer.deploySelected",
+          "when": "view == webDeployerView && viewItem == deployment",
+          "group": "inline"
+        },
+        {
+          "command": "webDeployer.editDeployment",
+          "when": "view == webDeployerView && viewItem == deployment",
+          "group": "1_actions"
+        },
+        {
+          "command": "webDeployer.deleteDeployment",
+          "when": "view == webDeployerView && viewItem == deployment",
+          "group": "2_actions"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "webDeployer.editDeployment",
+          "when": "false"
+        },
+        {
+          "command": "webDeployer.deleteDeployment",
+          "when": "false"
+        },
+        {
+          "command": "webDeployer.deploySelected",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Web Deployer",
+      "properties": {
+        "webDeployer.deployments": {
+          "type": "array",
+          "default": [],
+          "description": "List of deployment configurations",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Deployment configuration name"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ftp",
+                  "sftp",
+                  "ftps"
+                ],
+                "description": "Deployment type"
+              },
+              "host": {
+                "type": "string",
+                "description": "Server hostname"
+              },
+              "port": {
+                "type": "number",
+                "description": "Server port"
+              },
+              "username": {
+                "type": "string",
+                "description": "Username for authentication"
+              },
+              "remotePath": {
+                "type": "string",
+                "description": "Remote deployment path"
+              },
+              "localPath": {
+                "type": "string",
+                "description": "Local path to deploy (relative to workspace)"
+              },
+              "exclude": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Files and folders to exclude (glob patterns)"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "host"
+            ]
+          }
+        },
+        "webDeployer.showDeploymentProgress": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show deployment progress notifications"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/ssh2-sftp-client": "^9.0.5",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.2",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "basic-ftp": "^5.0.4",
+    "ssh2-sftp-client": "^10.0.3"
+  }
+}

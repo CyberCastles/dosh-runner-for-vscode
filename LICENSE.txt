@@ -1,0 +1,26 @@
+PROPRIETARY LICENSE
+
+Copyright (c) 2025. All Rights Reserved.
+
+This software and associated documentation files (the "Software") are the proprietary 
+and confidential information of the copyright holder.
+
+NO COPYING, MODIFICATION, DISTRIBUTION, OR SALE PERMITTED.
+
+The Software is provided for authorized use only. You may not:
+
+1. Copy, reproduce, or duplicate the Software in any form
+2. Modify, adapt, or create derivative works based on the Software
+3. Distribute, sublicense, transfer, or sell the Software to any third party
+4. Reverse engineer, decompile, or disassemble the Software
+5. Remove or alter any proprietary notices or labels on the Software
+
+The Software is provided "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, 
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A 
+PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT 
+OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+All rights reserved.
